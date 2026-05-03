@@ -4,571 +4,492 @@ using namespace std;
 
 int main()
 {
-    // =============================================
-    // DATA STORAGE - parallel arrays for each entity
-    // =============================================
+    // food menu arrays
+    int itemID[100];
+    string itemName[100];
+    float itemPrice[100];
+    int itemStock[100];
+    int totalItems = 0;
 
-    // Menu items
-    int    menuID[100];
-    string menuName[100];
-    float  menuPrice[100];
-    int    menuStock[100];
-    int    menuCount = 0;
+    // customer arrays
+    int custID[100];
+    string custName[100];
+    string custUser[100];
+    string custPass[100];
+    int totalCustomers = 0;
 
-    // Customers
-    int    customerID[100];
-    string customerName[100];
-    string customerUsername[100];
-    string customerPassword[100];
-    int    customerCount = 0;
+    // order arrays (bill is calculated when needed, not stored)
+    int orderID[200];
+    int orderByWhom[200];
+    int orderItem[200];
+    int orderQty[200];
+    string orderState[200];
+    int totalOrders = 0;
 
-    // Orders
-    int    orderID[200];
-    int    orderCustomerID[200];
-    int    orderItemID[200];
-    int    orderQuantity[200];
-    float  orderTotal[200];
-    string orderStatus[200];
-    int    orderCount = 0;
-
-    // =============================================
-    // MAIN LOOP - keeps the program running
-    // =============================================
     while (true)
     {
         system("cls");
-        cout << endl;
-        cout << "==========================================" << endl;
-        cout << "      Restaurant Management System        " << endl;
-        cout << "==========================================" << endl;
-        cout << "  1. Admin Login" << endl;
-        cout << "  2. Customer Login" << endl;
-        cout << "  3. Customer Register" << endl;
-        cout << "  4. Exit" << endl;
-        cout << "==========================================" << endl;
-        cout << "Choose option: ";
+        cout << "\n===========================================" << endl;
+        cout << "         Star Restaurant System            " << endl;
+        cout << "===========================================" << endl;
+        cout << " 1. Admin Login" << endl;
+        cout << " 2. Customer Login" << endl;
+        cout << " 3. Register as Customer" << endl;
+        cout << " 4. Exit" << endl;
+        cout << "===========================================" << endl;
+        cout << " Enter choice: ";
 
         int choice;
         cin >> choice;
 
-        // =============================================
-        // OPTION 1: ADMIN LOGIN
-        // =============================================
+        // admin login
         if (choice == 1)
         {
-            // Admin gets 3 tries to login
-            for (int attempt = 1; attempt <= 3; attempt++)
+            for (int tries = 1; tries <= 3; tries++)
             {
                 system("cls");
-                cout << "========== Admin Login (Attempt " << attempt << "/3) ==========" << endl;
+                cout << "--- Admin Login (Try " << tries << "/3) ---" << endl;
 
-                string uname, upass;
+                string user, pass;
                 cout << "Username: ";
-                cin >> uname;
+                cin >> user;
                 cout << "Password: ";
-                cin >> upass;
+                cin >> pass;
 
-                // Check hardcoded admin credentials
-                if (uname == "admin" && upass == "admin123")
+                if (user == "admin" && pass == "admin123")
                 {
-                    cout << "\nLogin Successful! Welcome Admin!" << endl;
+                    cout << "\nWelcome Admin!" << endl;
                     getch();
 
-                    // ---- ADMIN MENU ----
                     while (true)
                     {
                         system("cls");
-                        cout << "========== Admin Menu ==========" << endl;
-                        cout << "  1. Add Menu Item" << endl;
-                        cout << "  2. View All Menu Items" << endl;
-                        cout << "  3. Update Menu Item" << endl;
-                        cout << "  4. View All Orders" << endl;
-                        cout << "  5. View All Customers" << endl;
-                        cout << "  6. Logout" << endl;
-                        cout << "================================" << endl;
-                        cout << "Choose option: ";
+                        cout << "===========================================" << endl;
+                        cout << "              Admin Panel                  " << endl;
+                        cout << "===========================================" << endl;
+                        cout << " 1. Add Food Item" << endl;
+                        cout << " 2. View Menu Items" << endl;
+                        cout << " 3. Edit Food Item" << endl;
+                        cout << " 4. View Orders" << endl;
+                        cout << " 5. View Customers" << endl;
+                        cout << " 6. Logout" << endl;
+                        cout << "===========================================" << endl;
+                        cout << " Enter choice: ";
 
-                        int adminOption;
-                        cin >> adminOption;
+                        int pick;
+                        cin >> pick;
 
-                        // --- Admin Option 1: Add a new food item to menu ---
-                        if (adminOption == 1)
+                        if (pick == 1)
                         {
                             system("cls");
-                            cout << "========== Add Menu Item ==========" << endl;
+                            cout << "--- Add Food Item ---" << endl;
 
-                            // Auto-assign ID based on current count
-                            menuID[menuCount] = menuCount + 1;
-
+                            itemID[totalItems] = totalItems + 1;
                             cout << "Item Name : ";
-                            cin >> menuName[menuCount];
-                            cout << "Price (Rs): ";
-                            cin >> menuPrice[menuCount];
-                            cout << "Stock Qty : ";
-                            cin >> menuStock[menuCount];
+                            cin >> itemName[totalItems];
+                            cout << "Price Rs  : ";
+                            cin >> itemPrice[totalItems];
+                            cout << "Stock     : ";
+                            cin >> itemStock[totalItems];
 
-                            menuCount++; // increase total item count
-                            cout << "\nItem added successfully!" << endl;
+                            totalItems++;
+                            cout << "\nItem added!" << endl;
                             getch();
                         }
 
-                        // --- Admin Option 2: Show all menu items in a table ---
-                        else if (adminOption == 2)
+                        else if (pick == 2)
                         {
                             system("cls");
-                            cout << "========== All Menu Items ==========" << endl;
+                            cout << "--- Menu Items ---" << endl;
 
-                            if (menuCount == 0)
+                            if (totalItems == 0)
                             {
-                                cout << "No items in menu yet!" << endl;
+                                cout << "No items yet." << endl;
                             }
                             else
                             {
                                 cout << "ID\tName\t\tPrice\tStock" << endl;
                                 cout << "------------------------------------" << endl;
-
-                                for (int i = 0; i < menuCount; i++)
+                                for (int i = 0; i < totalItems; i++)
                                 {
-                                    // Skip items that were "deleted" (name set to blank)
-                                    if (menuName[i] != " ")
-                                    {
-                                        cout << menuID[i]    << "\t"
-                                             << menuName[i]  << "\t\t"
-                                             << menuPrice[i] << "\t"
-                                             << menuStock[i] << endl;
-                                    }
+                                    cout << itemID[i] << "\t"
+                                         << itemName[i] << "\t\t"
+                                         << itemPrice[i] << "\t"
+                                         << itemStock[i] << endl;
                                 }
                             }
                             getch();
                         }
 
-                        // --- Admin Option 3: Edit an existing menu item by ID ---
-                        else if (adminOption == 3)
+                        else if (pick == 3)
                         {
                             system("cls");
-                            cout << "========== Update Menu Item ==========" << endl;
-                            cout << "Enter Item ID to update: ";
+                            cout << "--- Edit Food Item ---" << endl;
+                            cout << "Enter Item ID: ";
 
-                            int searchID;
-                            cin >> searchID;
+                            int sid;
+                            cin >> sid;
 
-                            // Search for the item with matching ID
-                            int foundAt = -1;
-                            for (int i = 0; i < menuCount; i++)
+                            int found = -1;
+                            for (int i = 0; i < totalItems; i++)
                             {
-                                if (menuID[i] == searchID)
-                                    foundAt = i;
+                                if (itemID[i] == sid)
+                                    found = i;
                             }
 
-                            if (foundAt != -1)
+                            if (found != -1)
                             {
                                 cout << "New Name  : ";
-                                cin >> menuName[foundAt];
+                                cin >> itemName[found];
                                 cout << "New Price : ";
-                                cin >> menuPrice[foundAt];
+                                cin >> itemPrice[found];
                                 cout << "New Stock : ";
-                                cin >> menuStock[foundAt];
-                                cout << "\nItem updated successfully!" << endl;
+                                cin >> itemStock[found];
+                                cout << "\nUpdated!" << endl;
                             }
                             else
                             {
-                                cout << "Item not found!" << endl;
+                                cout << "Item not found." << endl;
                             }
                             getch();
                         }
 
-                        // --- Admin Option 4: See all orders placed by customers ---
-                        else if (adminOption == 4)
+                        else if (pick == 4)
                         {
                             system("cls");
-                            cout << "========== All Orders ==========" << endl;
+                            cout << "--- All Orders ---" << endl;
 
-                            if (orderCount == 0)
+                            if (totalOrders == 0)
                             {
-                                cout << "No orders yet!" << endl;
+                                cout << "No orders yet." << endl;
                             }
                             else
                             {
-                                cout << "OrderID\tCustID\tItemID\tQty\tTotal\t\tStatus" << endl;
-                                cout << "----------------------------------------------------" << endl;
-
-                                for (int i = 0; i < orderCount; i++)
+                                cout << "Order#\tCust#\tItem#\tQty\tStatus" << endl;
+                                cout << "------------------------------------" << endl;
+                                for (int i = 0; i < totalOrders; i++)
                                 {
-                                    // Skip cancelled orders
-                                    if (orderStatus[i] != "Cancelled")
+                                    if (orderState[i] != "Cancelled")
                                     {
-                                        cout << orderID[i]           << "\t"
-                                             << orderCustomerID[i]   << "\t"
-                                             << orderItemID[i]        << "\t"
-                                             << orderQuantity[i]      << "\t"
-                                             << "Rs. " << orderTotal[i] << "\t"
-                                             << orderStatus[i]        << endl;
+                                        cout << orderID[i] << "\t"
+                                             << orderByWhom[i] << "\t"
+                                             << orderItem[i] << "\t"
+                                             << orderQty[i] << "\t"
+                                             << orderState[i] << endl;
                                     }
                                 }
                             }
                             getch();
                         }
 
-                        // --- Admin Option 5: See all registered customers ---
-                        else if (adminOption == 5)
+                        else if (pick == 5)
                         {
                             system("cls");
-                            cout << "========== All Customers ==========" << endl;
+                            cout << "--- Registered Customers ---" << endl;
 
-                            if (customerCount == 0)
+                            if (totalCustomers == 0)
                             {
-                                cout << "No customers registered yet!" << endl;
+                                cout << "No customers yet." << endl;
                             }
                             else
                             {
                                 cout << "ID\tName\t\tUsername" << endl;
                                 cout << "------------------------------------" << endl;
-
-                                for (int i = 0; i < customerCount; i++)
+                                for (int i = 0; i < totalCustomers; i++)
                                 {
-                                    // Skip deleted customers
-                                    if (customerName[i] != " ")
-                                    {
-                                        cout << customerID[i]       << "\t"
-                                             << customerName[i]     << "\t\t"
-                                             << customerUsername[i] << endl;
-                                    }
+                                    cout << custID[i] << "\t"
+                                         << custName[i] << "\t\t"
+                                         << custUser[i] << endl;
                                 }
                             }
                             getch();
                         }
 
-                        // --- Admin Option 6: Logout from admin panel ---
-                        else if (adminOption == 6)
+                        else if (pick == 6)
                         {
-                            cout << "\nLogged out from Admin!" << endl;
+                            cout << "\nLogged out." << endl;
                             getch();
-                            break; // exit admin menu loop
+                            break;
                         }
                     }
-
-                    break; // exit login attempt loop after success
+                    break;
                 }
                 else
                 {
-                    cout << "\nWrong credentials! Try again." << endl;
+                    cout << "\nWrong credentials, try again." << endl;
                     getch();
                 }
             }
         }
 
-        // =============================================
-        // OPTION 2: CUSTOMER LOGIN
-        // =============================================
+        // customer login
         else if (choice == 2)
         {
             system("cls");
-            cout << "========== Customer Login ==========" << endl;
+            cout << "--- Customer Login ---" << endl;
 
-            string uname, upass;
+            string user, pass;
             cout << "Username: ";
-            cin >> uname;
+            cin >> user;
             cout << "Password: ";
-            cin >> upass;
+            cin >> pass;
 
-            // Search for customer with matching username + password
-            int loggedIn = -1;
-            for (int i = 0; i < customerCount; i++)
+            int myIndex = -1;
+            for (int i = 0; i < totalCustomers; i++)
             {
-                if (customerUsername[i] == uname && customerPassword[i] == upass)
-                    loggedIn = i;
+                if (custUser[i] == user && custPass[i] == pass)
+                    myIndex = i;
             }
 
-            if (loggedIn == -1)
+            if (myIndex == -1)
             {
                 cout << "\nWrong username or password!" << endl;
                 getch();
             }
             else
             {
-                cout << "\nWelcome, " << customerName[loggedIn] << "!" << endl;
+                cout << "\nWelcome, " << custName[myIndex] << "!" << endl;
                 getch();
 
-                // ---- CUSTOMER MENU ----
                 while (true)
                 {
                     system("cls");
-                    cout << "========== Customer Menu ==========" << endl;
-                    cout << "  Hi, " << customerName[loggedIn] << "!" << endl;
-                    cout << "====================================" << endl;
-                    cout << "  1. View Menu" << endl;
-                    cout << "  2. Place Order" << endl;
-                    cout << "  3. View My Orders" << endl;
-                    cout << "  4. Cancel My Order" << endl;
-                    cout << "  5. View My Bill" << endl;
-                    cout << "  6. Logout" << endl;
-                    cout << "====================================" << endl;
-                    cout << "Choose option: ";
+                    cout << "===========================================" << endl;
+                    cout << "  Hello " << custName[myIndex] << "!" << endl;
+                    cout << "===========================================" << endl;
+                    cout << " 1. View Menu" << endl;
+                    cout << " 2. Place Order" << endl;
+                    cout << " 3. My Orders" << endl;
+                    cout << " 4. Cancel Order" << endl;
+                    cout << " 5. View Bill" << endl;
+                    cout << " 6. Logout" << endl;
+                    cout << "===========================================" << endl;
+                    cout << " Enter choice: ";
 
-                    int custOption;
-                    cin >> custOption;
+                    int pick;
+                    cin >> pick;
 
-                    // --- Customer Option 1: Browse the food menu ---
-                    if (custOption == 1)
+                    if (pick == 1)
                     {
                         system("cls");
-                        cout << "========== Our Menu ==========" << endl;
+                        cout << "--- Our Menu ---" << endl;
 
-                        if (menuCount == 0)
+                        if (totalItems == 0)
                         {
-                            cout << "Menu is empty right now!" << endl;
+                            cout << "Menu is empty right now." << endl;
                         }
                         else
                         {
-                            cout << "ID\tName\t\tPrice\tAvailable" << endl;
+                            cout << "ID\tName\t\tPrice\t\tAvailable" << endl;
                             cout << "------------------------------------" << endl;
-
-                            for (int i = 0; i < menuCount; i++)
+                            for (int i = 0; i < totalItems; i++)
                             {
-                                if (menuName[i] != " ")
-                                {
-                                    // Show Yes/No for stock availability
-                                    string avail = (menuStock[i] > 0) ? "Yes" : "Out of Stock";
-
-                                    cout << menuID[i]    << "\t"
-                                         << menuName[i]  << "\t\t"
-                                         << "Rs. " << menuPrice[i] << "\t"
-                                         << avail << endl;
-                                }
+                                string avail = (itemStock[i] > 0) ? "Yes" : "Out of Stock";
+                                cout << itemID[i] << "\t"
+                                     << itemName[i] << "\t\t"
+                                     << "Rs." << itemPrice[i] << "\t\t"
+                                     << avail << endl;
                             }
                         }
                         getch();
                     }
 
-                    // --- Customer Option 2: Place a new order ---
-                    else if (custOption == 2)
+                    else if (pick == 2)
                     {
                         system("cls");
-                        cout << "========== Place Order ==========" << endl;
-
+                        cout << "--- Place Order ---" << endl;
                         cout << "Enter Item ID: ";
-                        int itemID;
-                        cin >> itemID;
 
-                        // Find the item in menu
-                        int itemIndex = -1;
-                        for (int i = 0; i < menuCount; i++)
+                        int wid;
+                        cin >> wid;
+
+                        int itemAt = -1;
+                        for (int i = 0; i < totalItems; i++)
                         {
-                            if (menuID[i] == itemID && menuName[i] != " ")
-                                itemIndex = i;
+                            if (itemID[i] == wid)
+                                itemAt = i;
                         }
 
-                        if (itemIndex == -1)
+                        if (itemAt == -1)
                         {
-                            cout << "Item not found in menu!" << endl;
+                            cout << "Item not found!" << endl;
                         }
-                        else if (menuStock[itemIndex] <= 0)
+                        else if (itemStock[itemAt] <= 0)
                         {
-                            cout << "Sorry, this item is out of stock!" << endl;
+                            cout << "Sorry, out of stock." << endl;
                         }
                         else
                         {
-                            cout << "Enter Quantity: ";
+                            cout << "Quantity: ";
                             int qty;
                             cin >> qty;
 
-                            // Calculate total with 17% tax
-                            float subtotal = menuPrice[itemIndex] * qty;
-                            float tax      = subtotal * 0.17;
-                            float total    = subtotal + tax;
+                            float subtotal = itemPrice[itemAt] * qty;
+                            float tax = subtotal * 0.17;
+                            float total = subtotal + tax;
 
-                            // Save order to arrays
-                            orderID[orderCount]           = orderCount + 1;
-                            orderCustomerID[orderCount]   = customerID[loggedIn];
-                            orderItemID[orderCount]       = itemID;
-                            orderQuantity[orderCount]     = qty;
-                            orderTotal[orderCount]        = total;
-                            orderStatus[orderCount]       = "Pending";
-                            orderCount++;
+                            orderID[totalOrders] = totalOrders + 1;
+                            orderByWhom[totalOrders] = custID[myIndex];
+                            orderItem[totalOrders] = wid;
+                            orderQty[totalOrders] = qty;
+                            orderState[totalOrders] = "Pending";
+                            totalOrders++;
 
-                            // Reduce stock
-                            menuStock[itemIndex] -= qty;
+                            itemStock[itemAt] -= qty;
 
-                            cout << "\nOrder placed! Summary:" << endl;
-                            cout << "Item    : " << menuName[itemIndex] << endl;
-                            cout << "Qty     : " << qty << endl;
-                            cout << "Subtotal: Rs. " << subtotal << endl;
-                            cout << "Tax 17%%: Rs. " << tax << endl;
-                            cout << "Total   : Rs. " << total << endl;
+                            cout << "\nOrder placed successfully!" << endl;
+                            cout << "Item     : " << itemName[itemAt] << endl;
+                            cout << "Qty      : " << qty << endl;
+                            cout << "Subtotal : Rs." << subtotal << endl;
+                            cout << "Tax 17%  : Rs." << tax << endl;
+                            cout << "Total    : Rs." << total << endl;
                         }
                         getch();
                     }
 
-                    // --- Customer Option 3: See my own orders ---
-                    else if (custOption == 3)
+                    else if (pick == 3)
                     {
                         system("cls");
-                        cout << "========== My Orders ==========" << endl;
+                        cout << "--- My Orders ---" << endl;
 
                         bool found = false;
-                        cout << "OrderID\tItemID\tQty\tTotal\t\tStatus" << endl;
-                        cout << "----------------------------------------------------" << endl;
+                        cout << "Order#\tItem#\tQty\tStatus" << endl;
+                        cout << "------------------------------------" << endl;
 
-                        for (int i = 0; i < orderCount; i++)
+                        for (int i = 0; i < totalOrders; i++)
                         {
-                            // Only show orders belonging to this customer
-                            if (orderCustomerID[i] == customerID[loggedIn])
+                            if (orderByWhom[i] == custID[myIndex])
                             {
-                                cout << orderID[i]        << "\t"
-                                     << orderItemID[i]    << "\t"
-                                     << orderQuantity[i]  << "\t"
-                                     << "Rs. " << orderTotal[i] << "\t"
-                                     << orderStatus[i]    << endl;
+                                cout << orderID[i] << "\t"
+                                     << orderItem[i] << "\t"
+                                     << orderQty[i] << "\t"
+                                     << orderState[i] << endl;
                                 found = true;
                             }
                         }
 
                         if (!found)
-                            cout << "You haven't placed any orders yet!" << endl;
+                            cout << "You haven't ordered anything yet." << endl;
 
                         getch();
                     }
 
-                    // --- Customer Option 4: Cancel a pending order ---
-                    else if (custOption == 4)
+                    else if (pick == 4)
                     {
                         system("cls");
-                        cout << "========== Cancel Order ==========" << endl;
-                        cout << "Enter Order ID to cancel: ";
+                        cout << "--- Cancel Order ---" << endl;
+                        cout << "Enter Order #: ";
 
-                        int searchID;
-                        cin >> searchID;
+                        int sid;
+                        cin >> sid;
 
                         bool found = false;
-                        for (int i = 0; i < orderCount; i++)
+                        for (int i = 0; i < totalOrders; i++)
                         {
-                            // Can only cancel your own Pending orders
-                            if (orderID[i] == searchID &&
-                                orderCustomerID[i] == customerID[loggedIn] &&
-                                orderStatus[i] == "Pending")
+                            if (orderID[i] == sid &&
+                                orderByWhom[i] == custID[myIndex] &&
+                                orderState[i] == "Pending")
                             {
-                                orderStatus[i] = "Cancelled";
+                                orderState[i] = "Cancelled";
                                 found = true;
-                                cout << "\nOrder #" << searchID << " cancelled successfully!" << endl;
+                                cout << "\nOrder #" << sid << " cancelled." << endl;
                             }
                         }
 
                         if (!found)
-                            cout << "Order not found or it's already confirmed!" << endl;
+                            cout << "Order not found or already confirmed." << endl;
 
                         getch();
                     }
 
-                    // --- Customer Option 5: View full bill for an order ---
-                    else if (custOption == 5)
+                    // bill is not stored -- we calculate it here using item price and qty
+                    else if (pick == 5)
                     {
                         system("cls");
-                        cout << "========== My Bill ==========" << endl;
-                        cout << "Enter Order ID: ";
+                        cout << "--- View Bill ---" << endl;
+                        cout << "Enter Order #: ";
 
-                        int searchID;
-                        cin >> searchID;
+                        int sid;
+                        cin >> sid;
 
                         bool found = false;
-                        for (int i = 0; i < orderCount; i++)
+                        for (int i = 0; i < totalOrders; i++)
                         {
-                            if (orderID[i] == searchID &&
-                                orderCustomerID[i] == customerID[loggedIn])
+                            if (orderID[i] == sid && orderByWhom[i] == custID[myIndex])
                             {
-                                // Find the item details for this order
-                                int itemIndex = -1;
-                                for (int j = 0; j < menuCount; j++)
+                                int itemAt = -1;
+                                for (int j = 0; j < totalItems; j++)
                                 {
-                                    if (menuID[j] == orderItemID[i])
-                                        itemIndex = j;
+                                    if (itemID[j] == orderItem[i])
+                                        itemAt = j;
                                 }
 
-                                float subtotal = 0, tax = 0, total = 0;
-                                string itemLabel = "Unknown";
+                                float subtotal = itemPrice[itemAt] * orderQty[i];
+                                float tax = subtotal * 0.17;
+                                float total = subtotal + tax;
 
-                                if (itemIndex != -1)
-                                {
-                                    itemLabel = menuName[itemIndex];
-                                    subtotal  = menuPrice[itemIndex] * orderQuantity[i];
-                                    tax       = subtotal * 0.17;
-                                    total     = subtotal + tax;
-                                }
-
-                                // Print receipt-style bill
                                 cout << "====================================" << endl;
-                                cout << "         RESTAURANT RECEIPT         " << endl;
+                                cout << "           RECEIPT                  " << endl;
                                 cout << "====================================" << endl;
-                                cout << "Order ID  : " << orderID[i]      << endl;
-                                cout << "Item      : " << itemLabel        << endl;
-                                cout << "Qty       : " << orderQuantity[i] << endl;
+                                cout << "Order #   : " << orderID[i] << endl;
+                                cout << "Item      : " << itemName[itemAt] << endl;
+                                cout << "Qty       : " << orderQty[i] << endl;
                                 cout << "------------------------------------" << endl;
-                                cout << "Subtotal  : Rs. " << subtotal     << endl;
-                                cout << "Tax (17%) : Rs. " << tax           << endl;
+                                cout << "Subtotal  : Rs." << subtotal << endl;
+                                cout << "Tax (17%) : Rs." << tax << endl;
                                 cout << "------------------------------------" << endl;
-                                cout << "TOTAL     : Rs. " << total         << endl;
-                                cout << "Status    : " << orderStatus[i]   << endl;
+                                cout << "Total     : Rs." << total << endl;
+                                cout << "Status    : " << orderState[i] << endl;
                                 cout << "====================================" << endl;
 
-                                // Auto-confirm order after bill is viewed
-                                if (orderStatus[i] == "Pending")
-                                    orderStatus[i] = "Confirmed";
+                                if (orderState[i] == "Pending")
+                                    orderState[i] = "Confirmed";
 
                                 found = true;
                             }
                         }
 
                         if (!found)
-                            cout << "Order not found!" << endl;
+                            cout << "Order not found." << endl;
 
                         getch();
                     }
 
-                    // --- Customer Option 6: Logout ---
-                    else if (custOption == 6)
+                    else if (pick == 6)
                     {
-                        cout << "\nLogged out. Goodbye, " << customerName[loggedIn] << "!" << endl;
+                        cout << "\nGoodbye, " << custName[myIndex] << "!" << endl;
                         getch();
-                        break; // exit customer menu loop
+                        break;
                     }
                 }
             }
         }
 
-        // =============================================
-        // OPTION 3: CUSTOMER REGISTRATION
-        // =============================================
+        // new customer registration
         else if (choice == 3)
         {
             system("cls");
-            cout << "========== Customer Register ==========" << endl;
+            cout << "--- Customer Registration ---" << endl;
 
-            // Assign next available ID
-            customerID[customerCount] = customerCount + 1;
-
-            cout << "Your Name : ";
-            cin >> customerName[customerCount];
+            custID[totalCustomers] = totalCustomers + 1;
+            cout << "Full Name : ";
+            cin >> custName[totalCustomers];
             cout << "Username  : ";
-            cin >> customerUsername[customerCount];
+            cin >> custUser[totalCustomers];
             cout << "Password  : ";
-            cin >> customerPassword[customerCount];
+            cin >> custPass[totalCustomers];
 
-            customerCount++; // one more customer added
-            cout << "\nRegistered successfully! You can now login." << endl;
+            totalCustomers++;
+            cout << "\nRegistered! You can now login." << endl;
             getch();
         }
 
-        // =============================================
-        // OPTION 4: EXIT PROGRAM
-        // =============================================
         else if (choice == 4)
         {
             system("cls");
-            cout << "==========================================" << endl;
-            cout << "   Thanks for using Restaurant Manager!   " << endl;
-            cout << "           See you next time!             " << endl;
-            cout << "==========================================" << endl;
+            cout << "Thankyou for using our system. Goodbye!" << endl;
             getch();
-            break; // exit main loop and end program
+            break;
         }
     }
 
